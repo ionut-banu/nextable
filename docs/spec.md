@@ -237,6 +237,7 @@ Following the article's structure:
 AGENTS.md              # instructions for AI coding assistants
 openapi.yaml           # API contract
 Makefile               # make dev / test / lint / seed
+Dockerfile             # builds the frontend, then one image serving API + frontend
 docs/
   spec.md              # this document
 backend/
@@ -244,6 +245,7 @@ backend/
     main.py            # FastAPI app, router wiring
     db.py              # SQLAlchemy engine and session
     config.py          # settings and environment
+    frontend.py        # serves the built frontend when FRONTEND_DIST is set
     auth.py            # password check, session dependency
     models.py          # SQLAlchemy models
     schemas.py         # Pydantic request/response models
@@ -264,6 +266,8 @@ frontend/
     components/
   tests/
 ```
+
+When `FRONTEND_DIST` names a built frontend, the backend also serves it: `/api/*` and `/docs` are matched first, real files are served as themselves, and any other extension-less path (`/host`, `/w/{token}`) returns `index.html` for the client-side router. Unknown `/api/*` paths and missing files stay 404. Unset, the backend is API-only. The `Dockerfile` sets it, so one container serves both surfaces on one origin.
 
 Python dependencies are managed with **uv**. The database is SQLite through SQLAlchemy, with `DATABASE_URL` as the only thing standing between it and Postgres later.
 

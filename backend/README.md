@@ -23,6 +23,7 @@ Environment, never in the database (spec 7):
 | `STAFF_PASSWORD` | The one shared host-console password |
 | `SESSION_SECRET` | Signs the session cookie |
 | `DATABASE_URL` | Any URL SQLAlchemy understands; defaults to local SQLite |
+| `FRONTEND_DIST` | Optional. Path to a built frontend (`frontend/dist`); when set, the API serves it too. Unset in dev, where Vite serves it |
 
 ## The database
 

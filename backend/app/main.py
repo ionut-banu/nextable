@@ -15,6 +15,7 @@ from app.api import auth, config, parties, stats, waitlist
 from app.auth import LoginRateLimiter
 from app.config import get_settings
 from app.db import get_engine
+from app.frontend import SinglePageApp
 from app.services.errors import IllegalTransition, PartyNotFound
 
 DESCRIPTION = "Walk-in waitlist for one restaurant: a host console and a guest status page."
@@ -69,6 +70,15 @@ def create_app() -> FastAPI:
     app.include_router(waitlist.router)
     app.include_router(stats.router)
     app.include_router(config.router)
+
+    # Mounted last so every route above, /docs included, wins over the
+    # catch-all. A bad path fails at boot rather than serving 404s.
+    if settings.frontend_dist:
+        app.mount(
+            "/",
+            SinglePageApp(directory=settings.frontend_dist, html=True),
+            name="frontend",
+        )
     return app
 
 

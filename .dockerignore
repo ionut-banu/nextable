@@ -1,0 +1,20 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docs
+*.md
+
+# Local artefacts: rebuilt inside the image, and .env / *.db must never leak in.
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.vite
+**/.env
+**/*.db
+**/*.db-journal
+backend/tests
+frontend/tests

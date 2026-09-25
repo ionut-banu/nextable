@@ -32,6 +32,17 @@ uv run uvicorn app.main:app --reload --port 8000
 cd ../frontend && npm run dev       # http://localhost:5173/host
 ```
 
+### Docker
+
+One image builds the frontend and serves it, with the API, from a single process on port 8000. The schema is migrated on start; SQLite lives in the `/data` volume.
+
+```bash
+docker build -t nextable .
+docker run --rm -p 8000:8000 -v nextable-data:/data \
+  -e STAFF_PASSWORD=choose-one -e SESSION_SECRET=$(openssl rand -hex 32) nextable
+# http://localhost:8000/host
+```
+
 [backend/README.md](backend/README.md) and [frontend/README.md](frontend/README.md) have the detail. Data is kept in SQLite by default; `DATABASE_URL` points the app at anything SQLAlchemy speaks.
 
 ## Scope
