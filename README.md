@@ -10,12 +10,12 @@ Built for the AI Dev Tools Zoomcamp 2026 (homework 02).
 
 ## Status
 
-The approved specification is [docs/spec.md](docs/spec.md), and implementation follows its four stages:
+All four stages of the approved specification, [docs/spec.md](docs/spec.md), are built:
 
 1. **Specification** — the spec, the API contract, and the agent instructions.
-2. **Frontend prototype** — both surfaces, clickable end to end. Done; the mock it was built against has been removed.
-3. **Backend integration** — real routes and wait-time logic, with the frontend talking to them.
-4. **Persistence** — SQLAlchemy, migrations, and a seed command. *In progress.*
+2. **Frontend** — the host console and the guest status page.
+3. **Backend** — API routes, status transitions, and wait-time estimates, with the frontend talking to them.
+4. **Persistence** — SQLAlchemy models, migrations, and a script that seeds a realistic evening.
 
 The API contract is generated from the running app into [openapi.yaml](openapi.yaml).
 
@@ -57,3 +57,7 @@ Python and FastAPI on the backend, React and TypeScript on the frontend, SQLite 
 
 - [docs/spec.md](docs/spec.md) — the full specification and the source of truth.
 - [AGENTS.md](AGENTS.md) — working agreement for AI coding assistants.
+
+## License
+
+[MIT](LICENSE)
